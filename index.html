@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jumpscare Horror</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    #startScreen {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, #111, black);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: red;
+      text-align: center;
+      z-index: 9999;
+    }
+
+    #startBtn {
+      padding: 15px 40px;
+      font-size: 20px;
+      border: none;
+      border-radius: 10px;
+      background: red;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 0 20px red;
+      transition: 0.2s;
+    }
+
+    #startBtn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 40px red;
+    }
+
+    #jumpscare {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: black;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 99999;
+      animation: shake 0.05s infinite;
+    }
+
+    #jumpscare img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: zoom 0.3s infinite alternate;
+      filter: contrast(200%) brightness(120%);
+    }
+
+    #flash {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: red;
+      opacity: 0;
+      z-index: 99998;
+      pointer-events: none;
+    }
+
+    @keyframes zoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.15); }
+    }
+
+    @keyframes shake {
+      0% { transform: translate(2px, 2px); }
+      25% { transform: translate(-2px, 2px); }
+      50% { transform: translate(2px, -2px); }
+      75% { transform: translate(-2px, -2px); }
+      100% { transform: translate(2px, 2px); }
+    }
+
+    #creepyText {
+      position: absolute;
+      top: 20%;
+      color: white;
+      font-size: 28px;
+      letter-spacing: 2px;
+      opacity: 0;
+      animation: fadeText 3s infinite;
+      text-shadow: 0 0 10px red;
+    }
+
+    @keyframes fadeText {
+      0% { opacity: 0; }
+      50% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="startScreen">
+    <h1>⚠ WARNING ⚠</h1>
+    <p>Website ini sangat menyeramkan<br>Gunakan headset 😈</p>
+    <button id="startBtn">MULAI</button>
+  </div>
+
+  <div id="jumpscare">
+    <div id="creepyText">KAMU TIDAK SENDIRIAN...</div>
+    <img src="https://img.sanishtech.com/u/87af980a73877148518def7a366091a3.jpg" alt="jumpscare">
+  </div>
+
+  <div id="flash"></div>
+
+  <audio id="scarySound">
+    <source src="https://www.myinstants.com/media/sounds/scream.mp3" type="audio/mpeg">
+  </audio>
+
+  <audio id="bgSound" loop>
+    <source src="https://www.myinstants.com/media/sounds/horror-ambience.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const startBtn = document.getElementById("startBtn");
+    const startScreen = document.getElementById("startScreen");
+    const jumpscare = document.getElementById("jumpscare");
+    const scarySound = document.getElementById("scarySound");
+    const bgSound = document.getElementById("bgSound");
+    const flash = document.getElementById("flash");
+
+    startBtn.addEventListener("click", () => {
+      startScreen.style.display = "none";
+      bgSound.volume = 0.5;
+      bgSound.play();
+
+      // Delay random biar lebih serem
+      let randomTime = Math.floor(Math.random() * 5000) + 3000;
+
+      setTimeout(() => {
+        jumpscare.style.display = "flex";
+        scarySound.volume = 1;
+        scarySound.play();
+
+        // Flash merah
+        flash.style.opacity = "1";
+        setTimeout(() => flash.style.opacity = "0", 150);
+
+        // Fullscreen auto
+        document.documentElement.requestFullscreen().catch(() => {});
+      }, randomTime);
+    });
+
+    // Auto muncul jumpscare kalau user klik di mana saja
+    document.body.addEventListener("click", () => {
+      if (startScreen.style.display === "none") {
+        let chance = Math.random();
+        if (chance > 0.7) {
+          jumpscare.style.display = "flex";
+          scarySound.play();
+          flash.style.opacity = "1";
+          setTimeout(() => flash.style.opacity = "0", 150);
+        }
+      }
+    });
+  </script>
+
+</body>
+  </html>
